@@ -1,0 +1,18 @@
+%%{init: {'theme':'base','flowchart':{'wrappingWidth':420},'themeVariables':{'fontFamily':'Arial','fontSize':'15px','primaryColor':'#E8EAF6','primaryBorderColor':'#3F51B5','lineColor':'#555'}}}%%
+flowchart TB
+    subgraph APP["App Android SENTIR (Kotlin + Jetpack Compose)"]
+        direction TB
+        UI["<b>Capa de presentación (ui/pantallas, ui/componentes)</b><br/>Pantallas en Jetpack Compose: Login, Inicio, Emergencias, Registrar,<br/>Ubicación, Panorama, Mapa, Zonas, Detalle de zona, Reportes"]
+        NAV["<b>Navegación</b><br/>MainActivity · NavHost (navigation-compose)"]
+        VM["<b>Capa de lógica (ui/viewmodel)</b><br/>ViewModel por pantalla · estado Cargando / Error / Listo<br/>validaciones de formularios"]
+        REPO["<b>Capa de datos (datos/)</b><br/>SentirRepositorio: único punto de acceso a los datos"]
+        API["<b>Cliente HTTP</b><br/>Retrofit + OkHttp (token Bearer) + Gson<br/>SentirApi · Modelos (data class)"]
+        NAV --> UI
+        UI -- "eventos del usuario" --> VM
+        VM -- "estado" --> UI
+        VM --> REPO
+        REPO --> API
+    end
+    API -- "HTTP + JSON" --> BACK["<b>API REST SENTIR</b><br/>Emergencias, ubicación, zonas, reportes<br/>Desplegada en Vercel por el equipo SOA<br/>(API de pruebas FastAPI para desarrollo local)"]
+    BACK --> DB[("Base de datos<br/>SQLite / PostgreSQL")]
+    UI -. "mosaicos del mapa" .-> OSM["OpenStreetMap<br/>(osmdroid)"]

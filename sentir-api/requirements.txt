@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+fpdf2>=2.7
+# Solo si van a usar PostgreSQL en vez de SQLite:
+psycopg2-binary>=2.9

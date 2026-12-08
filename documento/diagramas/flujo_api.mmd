@@ -1,0 +1,40 @@
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Arial','fontSize':'14px','actorBkg':'#E8EAF6','actorBorder':'#3F51B5'}}}%%
+sequenceDiagram
+    actor A as Autoridad
+    participant UI as Pantalla (Compose)
+    participant VM as ViewModel
+    participant RP as Repository
+    participant RT as Retrofit
+    participant API as API de Emergencias
+    participant UB as Servicio de Ubicación
+
+    A->>UI: Ingresa correo y contraseña
+    UI->>VM: ingresar()
+    VM->>RP: iniciarSesion()
+    RP->>RT: POST /auth/login
+    RT->>API: JSON {correo, clave}
+    API-->>RT: 200 {token, nombre, entidad}
+    Note over RT: El token se agrega a cada petición<br/>(Authorization: Bearer)
+
+    A->>UI: Abre "Emergencias activas"
+    VM->>RP: emergencias()
+    RP->>RT: GET /emergencias
+    RT->>API: petición
+    API-->>RT: 200 [ {id, nombre, tipo, gravedad, ...} ]
+    RT-->>VM: List<EmergenciaItem>
+    VM-->>UI: Estado.Listo → muestra la lista
+
+    A->>UI: Llena el formulario y toca el mapa
+    VM->>RP: registrarEmergencia(datos)
+    RP->>RT: POST /emergencias
+    RT->>API: JSON {nombre, tipo, latitud, longitud, ...}
+    API-->>RT: 201 {id, nombre, gravedad, ...}
+
+    UI->>VM: abrir ubicación (id)
+    VM->>RP: ubicacion(id)
+    RP->>RT: GET /emergencias/{id}/ubicacion
+    RT->>API: petición
+    API->>UB: consulta la ubicación
+    UB-->>API: latitud, longitud, dirección
+    API-->>RT: 200 {idEmergencia, ubicacion, zonas}
+    VM-->>UI: Estado.Listo → mapa con marcadores

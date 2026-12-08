@@ -1,0 +1,21 @@
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Arial','fontSize':'14px','primaryColor':'#E8EAF6','primaryBorderColor':'#3F51B5','lineColor':'#666'}}}%%
+flowchart TB
+    L["1. Iniciar sesión"] -- "Ingresar" --> I["2. Inicio"]
+    I -- "Ver emergencias activas" --> E["3. Emergencias activas"]
+    I -- "Registrar emergencia" --> R["4. Registrar emergencia"]
+    E -- "Registrar (+)" --> R
+    R -- "Registrar emergencia" --> U["5. Ubicación de la emergencia"]
+    E -- "Tocar una emergencia" --> P["6. Panorama consolidado"]
+    P -- "¿Qué significa?" --> G["Hoja: criterio de gravedad"]
+    P -- "Ver ubicación" --> U
+    U -- "Ver panorama" --> P
+    P -- "Ver mapa completo" --> M["7. Mapa general"]
+    P -- "Ver todas las zonas" --> Z["8. Zonas afectadas"]
+    M -- "Ver detalle de la zona" --> D["9. Detalle de zona"]
+    Z -- "Tocar una zona" --> D
+    D -- "Volver al panorama" --> P
+    P -- "Generar reporte" --> NR["10. Reportes<br/>(nuevo / anteriores)"]
+    NR -- "Generar reporte" --> RG["11. Reporte generado"]
+    RG -- "Ver reportes anteriores" --> NR
+    classDef nuevo fill:#FFF0E0,stroke:#E65100;
+    class R,U nuevo
